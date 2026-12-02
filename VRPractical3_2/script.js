@@ -1,3 +1,4 @@
+let rnd = (l,u) => Math.random()*(u-l) + l;
 let scene, trees = [ ];
 
 
@@ -5,17 +6,19 @@ window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
 
   //left side of sidewalk
-  for(let i = 0; i < 10; i++){
-    let x = rnd(-10,10);
-    let r = rnd(-60,90);
-    let tree = new Tree(x, 0 , -1, r);
+  let x1 = -22;
+  for(let i = 0; i < 5; i ++){
+    let r = rnd(10,90);
+    let tree = new Tree(x1 += 10, 0 , 0, r);
+    trees.push(tree);
   }
 
   //right side of sidewalk
-  for(let i = 0; i < 10; i++){
-    let x = rnd(-10,10);
-    let r = rnd(-60,90);
-    let tree = new Tree(x, 0 , -13.3, r);
+  let x2 = -23.5;
+  for(let i = 0; i < 5; i ++){
+    let r = rnd(10,90);
+    let tree = new Tree(x2 += 10, 0 , -13.3, r);
+    trees.push(tree);
   }
 
       
@@ -23,7 +26,9 @@ window.addEventListener("DOMContentLoaded",function() {
 })
 
 function loop(){
-
+  for(tree of trees){
+    tree.fall();
+  }
     
   window.requestAnimationFrame(loop);
 }
