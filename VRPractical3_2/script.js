@@ -1,5 +1,5 @@
 let rnd = (l,u) => Math.random()*(u-l) + l;
-let scene, trees = [ ], houseTemplate, houses = [ ];
+let scene, trees = [ ], houseTemplate, houses = [ ], snowmen = [ ];
 
 
 window.addEventListener("DOMContentLoaded",function() {
@@ -24,6 +24,11 @@ window.addEventListener("DOMContentLoaded",function() {
   houses.push(new House(0, 0, -28, rnd(0.1, 0.5)));
   houses.push(new House(15, 0, -28, rnd(0.1, 0.5)));
 
+  for(let i = 0; i < 20; i++){
+    let snowman = new Snowman(rnd(-20,20), rnd(-10, 0), rnd(0.5, 5));
+    snowmen.push(snowman);
+  }
+
   loop();
 })
 
@@ -33,6 +38,9 @@ function loop(){
   }
   for(let house of houses){
     house.crumble();
+  }
+  for(let snowman of snowmen){
+    snowman.spin();
   }
     
   window.requestAnimationFrame(loop);
