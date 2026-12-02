@@ -8,16 +8,14 @@ window.addEventListener("DOMContentLoaded",function() {
   //left side of sidewalk
   let x1 = -22;
   for(let i = 0; i < 5; i ++){
-    let r = rnd(10,90);
-    let tree = new Tree(x1 += 10, 0 , 0, r);
+    let tree = new Tree(x1 += 10, 0 , 0);
     trees.push(tree);
   }
 
   //right side of sidewalk
   let x2 = -23.5;
   for(let i = 0; i < 5; i ++){
-    let r = rnd(10,90);
-    let tree = new Tree(x2 += 10, 0 , -13.3, r);
+    let tree = new Tree(x2 += 10, 0 , -13.3);
     trees.push(tree);
   }
 
