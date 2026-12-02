@@ -1,31 +1,38 @@
 let rnd = (l,u) => Math.random()*(u-l) + l;
-let scene, trees = [ ];
+let scene, trees = [ ], houseTemplate, houses = [ ];
 
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
+  houseTemplate = document.getElementById("house");
 
   //left side of sidewalk
   let x1 = -22;
   for(let i = 0; i < 5; i ++){
-    let tree = new Tree(x1 += 10, 0 , 0);
+    let tree = new Tree(x1 += 10, 0 , -1);
     trees.push(tree);
   }
 
   //right side of sidewalk
   let x2 = -23.5;
   for(let i = 0; i < 5; i ++){
-    let tree = new Tree(x2 += 10, 0 , -13.3);
+    let tree = new Tree(x2 += 10, 0 , -14);
     trees.push(tree);
   }
 
-      
+  houses.push(new House(-15, 0, -28, rnd(0.1, 0.5)));
+  houses.push(new House(0, 0, -28, rnd(0.1, 0.5)));
+  houses.push(new House(15, 0, -28, rnd(0.1, 0.5)));
+
   loop();
 })
 
 function loop(){
   for(tree of trees){
     tree.fall();
+  }
+  for(let house of houses){
+    house.crumble();
   }
     
   window.requestAnimationFrame(loop);

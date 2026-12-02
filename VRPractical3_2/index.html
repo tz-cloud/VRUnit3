@@ -3,10 +3,383 @@
     <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
     <script src="script.js"></script>
     <script src="tree.js"></script>
+    <script src="house.js"></script>
+
   </head>
     <body >
       <a-scene >
-        //house
+        <a-assets>
+        <img id="floor" src="floor.webp">
+        <img id="drive" src="concrete.avif">
+        <img id="brick" src="brick.webp">
+      </a-assets>
+
+        <!-- Road -->
+          <a-box position="6 0 -7.5" height="0.05" width="50" depth="12" color="#f5e4dd"></a-box>
+        <!-- Sidewalk -->
+          <a-box position="6 0 -16" height="0.06" width="50" depth="3" color="#ffefcf"></a-box>
+          <a-box position="6 0 -13.55" height="0.06" width="50" depth="0.1" color="white"></a-box>
+          <a-box position="6 0 1" height="0.06" width="50" depth="3" color="#ffefcf"></a-box>
+          <a-box position="6 0 -1.45" height="0.06" width="50" depth="0.1" color="white"></a-box>
+        <!-- House -->
+         <a-entity id="house" position="0 0 -28">
+
+          <a-entity class="roof">
+            <a-cone position="0 6.95 -3.5" rotation="0 45 0" segments-radial="4"radius-bottom="5.5" height="3" color="#502f58" material="roughness: 0.8;"></a-cone>
+            <a-box position="0 5.4 -3.5" width="7.7" depth="7.7" height="0.1"></a-box>
+            <a-box position="0 5.3 -3.5" width="7.7" depth="7.7" height="0.1" color="#502f58"></a-box>
+            <!-- Chimmneyy -->
+            <a-box position="-2 7 -3.5" height="1.5" src="#brick"></a-box>
+            <a-sphere position="-2 8.5 -3.5" radius="0.8" opacity="0.7" color="gray"></a-sphere>
+            <a-sphere position="-2.5 9 -3.5" radius="0.8" opacity="0.5" color="gray"></a-sphere>
+          </a-entity>
+
+          <a-entity class="porch">
+            <a-cone position="0 3.5 0" rotation="0 -90 0" segments-radial="3" theta-start="0" theta-length="180" radius-bottom="2" height="1" color="#502f58" material="roughness: 0.8;" side="double"></a-cone>
+            <a-box position="0 3 1.05" width="7" height="0.2" depth="2" color="#502f58"></a-box>
+            <a-box position="0 2.87 1.05" width="7" height="0.05" depth="2" color="#f4e9ec"></a-box>
+            <!-- Fence -->
+            <a-box position="-3.4 1 1" rotation="0 90 0" width="2" height="0.2" depth="0.2" color="#f4e9ec"></a-box>
+            <a-box position="-3.4 1.7 1.9" rotation="0 90 0" width="0.2" height="2.35" depth="0.2" color="#f4e9ec"></a-box>
+            <a-box position="-2.2 1 1.9" width="2.25" height="0.2" depth="0.2" color="#f4e9ec"></a-box>
+            <a-box position="-1 1.7 1.9" rotation="0 90 0" width="0.2" height="2.35" depth="0.2" color="#f4e9ec"></a-box>
+            <a-box position="1 1.7 1.9" rotation="0 90 0" width="0.2" height="2.35" depth="0.2" color="#f4e9ec"></a-box>
+            <a-box position="2.2 1 1.9" width="2.25" height="0.2" depth="0.2" color="#f4e9ec"></a-box>
+            <a-box position="3.4 1.7 1.9" rotation="0 90 0" width="0.2" height="2.35" depth="0.2" color="#f4e9ec"></a-box>
+            <a-box position="3.4 1 1" rotation="0 90 0" width="2" height="0.2" depth="0.2" color="#f4e9ec"></a-box>
+
+          </a-entity>
+
+          <a-entity class="outside">
+            <!-- Front Step -->
+            <a-box position="0 0 2" width="2.5" height="0.5" color="#915a59"></a-box>
+            <!-- Back Step -->
+            <a-box position="-2 0 -8" width="2.5" height="0.5" color="#915a59"></a-box>
+            <!-- Floor -->
+            <a-box position="0 0 -3.5" width="6.99" height="1.05" depth="7" src="#floor" repeat="3 3"></a-box>
+            <!-- Foundation -->
+            <a-box position="0 0 -3" width="7" height="1" depth="10" color="#915a59"></a-box>
+            <!-- Driveway -->
+            <a-box position="1.1 0 7" width="4.8" height="0.05" depth="15" src="#drive" repeat="10 10"></a-box>
+            <!-- Plants -->
+              <!-- Front -->
+              <a-dodecahedron position="-3 0.3 2.4" rotation="0 30 0"radius="0.5" color="#b4dd6c"></a-dodecahedron>
+              <a-dodecahedron position="-2 0.3 2.4" rotation="0 30 0"radius="0.5" color="#b4dd6c"></a-dodecahedron>
+              <!-- Right -->
+              <a-dodecahedron position="3.9 0.3 -1" rotation="0 -60 0"radius="0.5" color="#b4dd6c"></a-dodecahedron>
+              <a-dodecahedron position="3.9 0.3 0" rotation="0 60 0"radius="0.5" color="#b4dd6c"></a-dodecahedron>
+              <a-dodecahedron position="3.9 0.3 -2" rotation="0 35 0"radius="0.5" color="#b4dd6c"></a-dodecahedron>
+          </a-entity>
+
+          <a-entity class="walls" position="0 0.5 0">
+
+            <a-entity class="frontdoor_wall" position="0 0 0" rotation="0 0 0">
+              <a-entity class="plank1" position="3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank2" position="2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank3" position="1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="door_frame" position="0 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" color="#502f58"></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" color="#502f58"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank5" position="-1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank6" position="-2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank7" position="-3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+            </a-entity>
+
+            <a-entity class="fl2frontwindow_wall" position="0 2 0" rotation="0 0 0">
+              <a-entity class="plank1" position="3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank2" position="2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank3" position="1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank4" position="0 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank5" position="-1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank6" position="-2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank7" position="-3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+            </a-entity>
+
+            <a-entity class="rightwindow_wall" position="3.5 0 -3.5" rotation="0 90 0">
+              <a-entity class="plank1" position="3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank2" position="2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank3" position="1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank4" position="0 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank5" position="-1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank6" position="-2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank7" position="-3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+            </a-entity>
+
+            <a-entity class="f2rightwindow_wall" position="3.5 2 -3.5" rotation="0 90 0">
+              <a-entity class="plank1" position="3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank2" position="2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank3" position="1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank4" position="0 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank5" position="-1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank6" position="-2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank7" position="-3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+            </a-entity>
+
+            <a-entity class="leftwindow_wall" position="-3.5 0 -3.5" rotation="0 90 0">
+              <a-entity class="plank1" position="3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank2" position="2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank3" position="1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank4" position="0 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank5" position="-1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank6" position="-2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank7" position="-3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+            </a-entity>
+
+            <a-entity class="fl2leftwindow_wall" position="-3.5 2 -3.5" rotation="0 90 0">
+              <a-entity class="plank1" position="3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank2" position="2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank3" position="1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank4" position="0 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank5" position="-1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank6" position="-2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank7" position="-3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+            </a-entity>
+
+            <a-entity class="backdoor_wall" position="0 0 -7" rotation="0 0 0">
+              <a-entity class="plank1" position="3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank2" position="2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank3" position="1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank4" position="0 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank5" position="-1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank6" position="-2 0 0">
+                <a-box position="-0.05 0.5 -0.2" rotation="0 30 0" width="1" height="1" depth="0.1" color="#502f58"></a-box>
+                <a-box position="-0.05 1.5 -0.2" rotation="0 30 0" width="1" height="1" depth="0.1" color="#502f58"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank7" position="-3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+            </a-entity>
+
+            <a-entity class="fl2backwindow_wall" position="0 2 -7" rotation="0 0 0">
+              <a-entity class="plank1" position="3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank2" position="2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank3" position="1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank4" position="0 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank5" position="-1 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank6" position="-2 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" material="color: #52404a; opacity: 0.75; transparent: true;"></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+              <a-entity class="plank7" position="-3 0 0">
+                <a-box position="0 0.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 1.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+                <a-box position="0 2.5 0" width="1" height="1" depth="0.1" src=""></a-box>
+              </a-entity>
+            </a-entity>
+
+          </a-entity>
+
+        </a-entity>
 
         <a-plane position="0 0 0" rotation="-90 0 0" width="100" height="100" color="#7aa62e"></a-plane>
         <a-sky color="#63bce6"></a-sky>
