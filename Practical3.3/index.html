@@ -1,0 +1,27 @@
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+    <script src="script.js"></script>
+    <script src="wall.js"></script>
+    <script src="sugar.js"></script>
+    <script src="gold.js"></script>
+  </head>
+  <body>
+    <a-scene>
+      <a-assets>
+        <!-- Challenge
+             Upload a picture to use as the texture for the walls of your maze if you want
+        -->
+        <img id="wall" src="wall.jpg">
+        <img id="sugar" src="sugar.jpg">
+      </a-assets>
+      <a-plane position="0 0 0" rotation="-90 0 0" width="150" height="150" color="#AAFFAA"></a-plane>
+      
+      
+      <a-sky color="#5f9afa"></a-sky>
+      <a-camera position="-2 1.5 0">
+        <a-cursor>
+          <a-text id="count" position="-3.5 1.5 -1" value="Gold: " color="black"></a-text>
+        </a-cursor>
+      </a-camera>
+</html>
