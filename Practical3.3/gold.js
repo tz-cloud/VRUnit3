@@ -9,7 +9,8 @@ class Gold{
     this.obj.setAttribute("color", "#D4AF37");
     this.obj.setAttribute("position",{x:x,y:y,z:z});
     this.obj.setAttribute("height", 0.1);
-    this.obj.setAttribute("radius", 0.25);
+    this.obj.setAttribute("radius", 0.5);
+    this.obj.setAttribute("opacity", 1);
     this.obj.setAttribute("rotation", "90 0 0");
     scene.append(this.obj);
 
