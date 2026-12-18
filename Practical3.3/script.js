@@ -1,19 +1,22 @@
 let maze = [
-  "wwwwwwww-wwwwwwwwwwwww",
-  "w-p-w----------w-----w",
-  "w-w---w-wwwwww-w-www-w",
-  "w-wwwww-w----w-w---w-w",
-  "w-------w-ww-w-w-wpwpw",
-  "w-wwww----w------wwwww",
-  "w-w----w-wwpww-w-----w",
-  "wpw-wwww-wwwww-wwwww-w",
-  "www-w----wpwpw-------w",
-  "w---wpwwww-w-wwpw-wwww",
-  "wpw-----------www-----",
-  "wwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwww-wwwwwwwwwwwwwww",
+  "w-s-w----------w-------w",
+  "w-w---w-wwwwww-w-www-w-w",
+  "w-wwwww-w----w-w--sw-w-w",
+  "w-------w-ww-w-w-wgwsw-w",
+  "w-wwww----w------wwwww-w",
+  "wsw----w-wwsww-w-----w-w",
+  "wgw-wwww-wwwww-wwwww-w-w",
+  "www-w----wswsw-----w-w-w",
+  "w---wswwww-w-wwsw------w",
+  "w-w-w---w-----w-wwswww-w",
+  "w-w-s-w-w-----w-w------w",
+  "wsw-wwwww-----wsw----sww",
+  "wgw-----------wgw-------",
+  "wwwwwwwwwwwwwwwwwwwwwwww",
 ];
 
-let scene, goldCoins = [], camera, count;
+let scene, camera, score, count, gold, coins = [];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
@@ -27,11 +30,11 @@ window.addEventListener("DOMContentLoaded",function() {
       if(cols[c] == "w"){
         new Wall(c,1,r);
       }
-      else if(cols[c] == "-"){
-        let gold = new Gold(c,1,r);
-        goldCoins.push(gold);
-      }else if(cols[c]=="p"){
-        new Play(c,0,r);
+      else if(cols[c] == "g"){
+        gold = new Gold(c,1,r);
+        coins.push(gold);
+      }else if(cols[c]=="s"){
+        new Sugar(c,0,r);
       }
     }
   }
@@ -42,14 +45,13 @@ window.addEventListener("DOMContentLoaded",function() {
 })
 
 function loop(){
-  for(let gold of goldCoins){
+  for(let gold of coins){
     gold.float();
-    if(distance(gold.obj,camera) < 1){
-      count++;
-      gold.remove();
-    }
-    
   }
+  if(distance(gold.obj,camera) < 1){
+    score++;
+    gold.obj.setAttribute("opacity", 0);
+    }
 
   window.requestAnimationFrame( loop );
 }
