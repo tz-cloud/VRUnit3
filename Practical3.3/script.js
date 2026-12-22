@@ -1,3 +1,4 @@
+
 let maze = [
   "gggggggggggggggggggggggg",
   "wwwwwwww-wwwwwwwwwwwwwww",
@@ -17,12 +18,12 @@ let maze = [
   "wwwwwwwwwwwwwwwwwwwwwwww",
 ];
 
-let scene, camera, score, count, coins = [];
+let scene, camera, score, count = 0, coins = [];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
-  count = document.querySelector("#count");
+  score = document.querySelector("#score");
 
   for(let r = 0; r < maze.length; r++){
     let row = maze[r];
@@ -45,14 +46,17 @@ window.addEventListener("DOMContentLoaded",function() {
 })
 
 function loop(){
-  for(let gold of coins){
-    if(distance(gold.obj,camera) < 1){
-      // score++;
-      gold.obj.setAttribute("opacity", 0);
+  for(let coin of coins){
+    coin.float()
+    if(distance(coin.obj, camera) < 0.5){
+      count++;
+      gold.disappear = true;
+      score.setAttribute("value", `Gold: ${count}`);
+      if(count == 50){
+        exit.fall = true;
+      }
     }
-    gold.float();
   }
-
   window.requestAnimationFrame( loop );
 }
 
