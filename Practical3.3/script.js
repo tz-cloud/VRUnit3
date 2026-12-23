@@ -1,6 +1,6 @@
 
 let maze = [
-  "gggggggggggggggggggggggg",
+  "sss---------------------",
   "wwwwwwww-wwwwwwwwwwwwwww",
   "w-s-w----------w-------w",
   "w-w---w-wwwwww-w-www-w-w",
@@ -14,7 +14,7 @@ let maze = [
   "w-w-w---w-----w-wwswww-w",
   "w-w-s-w-w-----w-w------w",
   "wsw-wwwww-----wsw----sww",
-  "wgw-----------wgw-------",
+  "wgw-----------wgw------e",
   "wwwwwwwwwwwwwwwwwwwwwwww",
 ];
 
@@ -36,6 +36,8 @@ window.addEventListener("DOMContentLoaded",function() {
         coins.push(new Gold(c,1,r));
       }else if(cols[c]=="s"){
         new Sugar(c,0,r);
+      }else if(cols[c]=="e"){
+        new Exit(c,1,r);
       }
     }
   }
@@ -46,17 +48,7 @@ window.addEventListener("DOMContentLoaded",function() {
 })
 
 function loop(){
-  for(let coin of coins){
-    coin.float()
-    if(distance(coin.obj, camera) < 0.5){
-      count++;
-      gold.disappear = true;
-      score.setAttribute("value", `Gold: ${count}`);
-      if(count == 50){
-        exit.fall = true;
-      }
-    }
-  }
+
   window.requestAnimationFrame( loop );
 }
 

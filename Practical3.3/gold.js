@@ -20,9 +20,4 @@ class Gold{
     this.y += this.dy;
     this.obj.setAttribute("rotation",{x:90, y:this.y, z:0});
   }
-  disappear(){
-    if(this.disappear){
-      this.obj.setAttribute("opacity", 0);
-    }
-  }
 }

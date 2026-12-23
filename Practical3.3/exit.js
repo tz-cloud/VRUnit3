@@ -12,8 +12,13 @@ class Exit{
         this.obj.setAttribute("position",{x:x,y:y,z:z});
         this.obj.setAttribute("height", 3);
 
+        scene.append(this.obj);
+
     }
     fall(){
-
+        if(this.fall){
+            this.y -= this.dy;
+            this.obj.setAttribute("position", {x:this.x, y:this.y, z:this.z});
+        }
     }
 }
