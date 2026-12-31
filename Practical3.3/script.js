@@ -1,29 +1,24 @@
-
 let maze = [
-  "sss---------------------",
-  "wwwwwwww-wwwwwwwwwwwwwww",
-  "w-s-w----------w-------w",
-  "w-w---w-wwwwww-w-www-w-w",
-  "w-wwwww-w----w-w--sw-w-w",
-  "w-------w-ww-w-w-wgwsw-w",
-  "w-wwww----w------wwwww-w",
-  "wsw----w-wwsww-w-----w-w",
-  "wgw-wwww-wwwww-wwwww-w-w",
-  "www-w----wswsw-----w-w-w",
-  "w---wswwww-w-wwsw------w",
-  "w-w-w---w-----w-wwswww-w",
-  "w-w-s-w-w-----w-w------w",
-  "wsw-wwwww-----wsw----sww",
-  "wgw-----------wgw------e",
-  "wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwww-wwwwwwwwwwwww",
+  "w-p-w----------w-----w",
+  "w-w---w-wwwwww-w-www-w",
+  "w-wwwww-w----w-w---w-w",
+  "w-------w-ww-w-w-wpwpw",
+  "w-wwww----w------wwwww",
+  "w-w----w-wwpww-w-----w",
+  "wpw-wwww-wwwww-wwwww-w",
+  "www-w----wpwpw-------w",
+  "w---wpwwww-w-wwpw-wwww",
+  "wpw-----------www-----",
+  "wwwwwwwwwwwwwwwwwwwwww",
 ];
 
-let scene, camera, score, count = 0, coins = [];
+let scene, goldCoins = [];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
-  camera = document.querySelector("a-camera");
-  score = document.querySelector("#score");
+
+  let wall = new Wall(0, 1, 0);
 
   for(let r = 0; r < maze.length; r++){
     let row = maze[r];
@@ -32,22 +27,22 @@ window.addEventListener("DOMContentLoaded",function() {
       if(cols[c] == "w"){
         new Wall(c,1,r);
       }
-      else if(cols[c] == "g"){
-        coins.push(new Gold(c,1,r));
-      }else if(cols[c]=="s"){
-        new Sugar(c,0,r);
-      }else if(cols[c]=="e"){
-        new Exit(c,1,r);
+      else if(cols[c] == "-"){
+        let gold = new Gold(c,1,r);
+        goldCoins.push(gold);
+      }else if(cols[c]=="p"){
+        new Block(c,0,r);
       }
     }
   }
-
-  setTimeout(loop,100);
 
   loop();
 })
 
 function loop(){
+  for(let gold of goldCoins){
+    gold.float();
+  }
 
   window.requestAnimationFrame( loop );
 }
