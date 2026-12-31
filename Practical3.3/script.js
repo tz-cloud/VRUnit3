@@ -1,24 +1,25 @@
 let maze = [
   "wwwwwwww-wwwwwwwwwwwww",
-  "w-p-w----------w-----w",
-  "w-w---w-wwwwww-w-www-w",
-  "w-wwwww-w----w-w---w-w",
-  "w-------w-ww-w-w-wpwpw",
-  "w-wwww----w------wwwww",
-  "w-w----w-wwpww-w-----w",
-  "wpw-wwww-wwwww-wwwww-w",
-  "www-w----wpwpw-------w",
-  "w---wpwwww-w-wwpw-wwww",
-  "wpw-----------www-----",
+  "w-b-w----------w-----w",
+  "w-w---w-wwwwww-w-wwwbw",
+  "w-wwwww-w----w-w-b-w-w",
+  "w-------w-wwbw-w-w-w-w",
+  "wbwwww-ww-w------wwwww",
+  "w-w----w--w-ww-w-----w",
+  "w-w-wwww-ww-ww-wwwww-w",
+  "www-w--------w-------w",
+  "w---wbwwwwwwbww-w-wwww",
+  "wbw-----------w-w----w",
+  "w-wwwwwwwwwww-w---ww-w",
+  "w-----------w---w-w--e",
   "wwwwwwwwwwwwwwwwwwwwww",
 ];
 
-let scene, goldCoins = [];
+let scene, goldCoins = [], collected=0, max=0;
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
 
-  let wall = new Wall(0, 1, 0);
 
   for(let r = 0; r < maze.length; r++){
     let row = maze[r];
@@ -30,12 +31,14 @@ window.addEventListener("DOMContentLoaded",function() {
       else if(cols[c] == "-"){
         let gold = new Gold(c,1,r);
         goldCoins.push(gold);
-      }else if(cols[c]=="p"){
+        max++;
+      }else if(cols[c]=="b"){
         new Block(c,0,r);
+      }else if(cols[c]=="e"){
+        new Exit(c,1,r);
       }
     }
   }
-
   loop();
 })
 
