@@ -15,10 +15,10 @@ class Exit{
         scene.append(this.obj);
 
     }
-    fall(){
+    falling(){
         if(this.fall){
             this.y -= this.dy;
-            this.obj.setAttribute("position", {x:this.x, y:this.y, z:this.z});
+            this.obj.setAttribute("position",{x:this.x,y:this.y,z:this.z});
         }
     }
 }

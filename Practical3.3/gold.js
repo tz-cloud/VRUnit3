@@ -4,6 +4,7 @@ class Gold{
     this.y = y;
     this.z = z;
     this.dy = 1;
+    this.collected = false;
 
     this.obj = document.createElement("a-cylinder");
     this.obj.setAttribute("color", "#D4AF37");

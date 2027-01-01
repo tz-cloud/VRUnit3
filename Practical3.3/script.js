@@ -1,3 +1,5 @@
+let scene, goldCoins = [], collected=0, max=0, blocks=[], wind, camera, score, exit;
+
 let maze = [
   "wwwwwwww-wwwwwwwwwwwww",
   "w-b-w----------w-----w",
@@ -15,11 +17,14 @@ let maze = [
   "wwwwwwwwwwwwwwwwwwwwww",
 ];
 
-let scene, goldCoins = [], collected=0, max=0;
-
-window.addEventListener("DOMContentLoaded",function() {
+window.addEventListener("DOMContentLoaded",function(){
   scene = document.querySelector("a-scene");
+  camera = document.querySelector("a-camera");
+  score = document.querySelector("#score");
 
+  window.onclick = ()=>{
+    wind = new Wind();
+  } 
 
   for(let r = 0; r < maze.length; r++){
     let row = maze[r];
@@ -33,19 +38,46 @@ window.addEventListener("DOMContentLoaded",function() {
         goldCoins.push(gold);
         max++;
       }else if(cols[c]=="b"){
-        new Block(c,0,r);
+        blocks.push(new Block(c,0,r));
       }else if(cols[c]=="e"){
-        new Exit(c,1,r);
+        exit = new Exit(c,1,r);
       }
     }
   }
-  loop();
+  console.log(distance(goldCoins[0].obj, camera));
+  setTimeout(loop,100);
 })
 
 function loop(){
-  for(let gold of goldCoins){
-    gold.float();
+  for(let block of blocks){
+    if(wind && distance(block.obj,wind.obj) < 1){
+      block.obj.object3D.position.y -= 0.25;
+    }
   }
+  if(wind){
+    wind.fly();
+  }
+
+  for(let gold of goldCoins) {
+    if (gold.collected == false){
+      gold.float();
+
+      if(distance(gold.obj, camera) < 1){
+        gold.collected = true;
+        gold.obj.remove();
+        collected++;
+
+        if(collected == max){
+          exit.fall = true;
+        }
+
+        score.setAttribute("value", `Gold: ${collected}/${max}`);
+      }
+    }
+  }
+  if(exit){
+      exit.falling();
+    }
 
   window.requestAnimationFrame( loop );
 }
